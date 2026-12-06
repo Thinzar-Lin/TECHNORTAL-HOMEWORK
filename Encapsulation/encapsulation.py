@@ -53,7 +53,7 @@ if __name__ == "__main__":
     bank_acc.withdraw(600)
     bank_acc.display_account_info()
 
-    save = SavingAccount("SA12345" , 450 , "Kyawt Kay")
+    save = SavingAccount("SA12345" , 800 , "Kyawt Kay")
     save.__balance = -500
     save.withdraw(300)
     save.display_account_info()

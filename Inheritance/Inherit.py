@@ -18,7 +18,7 @@ class student(LanguageSchool):
         self.class_fees = class_fees
         
     def class_details_info(self):
-        print("----------Student Information details----------")
+        print("\n----------Student Information details----------")
         super().class_details_info()
         print(f"Class fees      : {self.class_fees} MMK")
         print("-----------------------------------------")
@@ -29,13 +29,13 @@ class teacher(LanguageSchool):
         self.degree = degree
         
     def class_details_info(self):
-        print("-----Class Teacher-----")
+        print("\n-----Class Teacher-----")
         super().class_details_info()
         print(f"Class Teacher's Degree : {self.degree}")
         print("-----------------------------------------")
 
 if __name__ == "__main__":
-    print("------------***Class Information***---------------")
+    print("\n------------***Class Information***---------------")
 
     stu = student("STU0235","Thinzar","2hrs","3-Months",300000)
     teach = teacher("T00005","Alice","2hrs","3-Months","Phd(Korea)")
