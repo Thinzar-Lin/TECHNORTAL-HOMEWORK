@@ -23,27 +23,22 @@ class UserAccount:
     def check_password(self, password):
         if password == self.__password:
             print("Login successful.")
-            return True
         else:
             print("Incorrect password.")
-            return False
+
 
     def update_password(self, old_password, new_password):
-        if not old_password == self.__password:
+        if  old_password != self.__password:
             print("Current password is incorrect.")
-            return False
-
-        if new_password == old_password:
-            print("New password must be different from the old password.")
-            return False
-
-        if len(new_password) < self.MIN_PASSWORD:
-            print(f"Minimum of {self.MIN_PASSWORD} characters required.")
-            return False
-
-        self.__password = new_password
-        print("Password updated successfully.")
-        return True
+        else:
+            if new_password == old_password:
+                print("New password must be different from the old password.")
+            else:
+                if len(new_password) < self.MIN_PASSWORD:
+                    print(f"Minimum of {self.MIN_PASSWORD} characters required.")
+                else:
+                    self.__password = new_password
+                    print("Password updated successfully.")
 
     def show_account_details(self):
         print("\n--- Account Details ---")
