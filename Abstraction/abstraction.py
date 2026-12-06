@@ -8,11 +8,11 @@ class Summer(Emotion):
 
 class Rainy(Emotion):
     def Expression(self, feeling, seasonal):
-        print(f"{seasonal} sesona feel like {feeling}")
+        print(f"{seasonal} season feel like {feeling}")
 
 class Winter(Emotion):
     def Expression(self, feeling, seasonal):
-        print(f"{seasonal} sesona feel like {feeling}")
+        print(f"{seasonal} season feel like {feeling}")
 
 if __name__ == "__main__":
     hot_season = Summer()
