@@ -11,9 +11,9 @@ print("4. Delete Book")
 print("5. Exit")
 print("=======================")
 
-operation = int(input("\n=> Which operation do you wanna do ( 1 ---- 5 )? => "))
 
 while running:
+    operation = int(input("\n=> Which operation do you wanna do ( 1 ---- 5 )? => "))
     if operation == 1:
         print("***Book Lists***")
 
@@ -24,7 +24,7 @@ while running:
         book_name = input("\n=>Enter Book Name => ")
         for book in books_list:
             if book == book_name:
-                print(f"{book_name} is found at index {books_list.index(book)}")
+                print(f"{book_name} is found at index {books_list.index(book_name)}")
                 found = True
                 break
         if not found:
