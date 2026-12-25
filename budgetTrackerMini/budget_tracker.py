@@ -37,11 +37,11 @@ class Expense:
 
 class BudgetTracker:
     def __init__(self):
-        self.expense = []
+        self.expenses = []
 
     def add_expense(self,amount,category,note="",spent_date=None):
         expense = Expense(amount,category,note,spent_date)
-        self.expense.append(expense)
+        self.expenses.append(expense)
         return expense
 
     def list_expenses(self):
@@ -64,15 +64,15 @@ tracker = BudgetTracker()
 assert tracker.total_spent() == 0
 
 tracker.add_expense(3500,"food","Coffee")
-tracker.add_expense(5000,"Travel","Grab")
+tracker.add_expense(5000,"Transport","Grab")
 tracker.add_expense(7500,"Food","Cake")
 
 assert tracker.total_spent() == 16000
 assert len(tracker.filter_by_category("food")) == 2
 assert tracker.filter_by_category("Travel") == []
 assert tracker.category_summary() == {
-    "food" : 11000,
-    "Travel" : 5000
+    "Food" : 11000,
+    "Transport" : 5000,
 }
 print("Slide 2 All Tests Passed")
 
