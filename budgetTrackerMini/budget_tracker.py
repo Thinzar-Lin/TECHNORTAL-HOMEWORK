@@ -17,23 +17,64 @@ class Expense:
     def format_row(self):
         return f"[{self.date}] {self.category:<10} | {self.amount:>9,} MMK | {self.note}"
 
-if __name__ == "__main__":
-    dayone_expense = Expense(3500,"  Food  ","Ice Coffee")
-    print(dayone_expense.format_row())
+# if __name__ == "__main__":
+#     dayone_expense = Expense(3500,"  Food  ","Ice Coffee")
+#     print(dayone_expense.format_row())
 
-    daytwo_expense = Expense(5000,"Stationary","")
-    print(daytwo_expense.format_row())
+#     daytwo_expense = Expense(5000,"Stationary","")
+#     print(daytwo_expense.format_row())
 
-    # daythree_expense = Expense(-500,"Gym Fees","Bad")
-    # print(daythree_expense.format_row())
+#     # daythree_expense = Expense(-500,"Gym Fees","Bad")
+#     # print(daythree_expense.format_row())
 
-    dayfour_expense = Expense(0," ","Empty Category")
-    print(dayfour_expense.format_row())
+#     dayfour_expense = Expense(0," ","Empty Category")
+#     print(dayfour_expense.format_row())
     
-    try:
-        Expense(-800,"Snack","Candy")
-    except ValueError as err:
-        print("Caught:",err)
+#     try:
+#         Expense(-800,"Snack","Candy")
+#     except ValueError as err:
+#         print("Caught:",err)
+
+class BudgetTracker:
+    def __init__(self):
+        self.expense = []
+
+    def add_expense(self,amount,category,note="",spent_date=None):
+        expense = Expense(amount,category,note,spent_date)
+        self.expense.append(expense)
+        return expense
+
+    def list_expenses(self):
+        return list(self.expenses)
+
+    def total_spent(self):
+        return sum(exp.amount for exp in self.expenses)
+
+    def filter_by_category(self,category):
+        target = str(category).strip().lower()
+        return [exp for exp in self.expenses if exp.category.lower() == target]
+
+    def category_summary(self):
+        summary = {}
+        for exp in self.expenses:
+            summary[exp.category] = summary.get(exp.category, 0 ) + exp.amount
+        return summary
+
+tracker = BudgetTracker()
+assert tracker.total_spent() == 0
+
+tracker.add_expense(3500,"food","Coffee")
+tracker.add_expense(5000,"Travel","Grab")
+tracker.add_expense(7500,"Food","Cake")
+
+assert tracker.total_spent() == 16000
+assert len(tracker.filter_by_category("food")) == 2
+assert tracker.filter_by_category("Travel") == []
+assert tracker.category_summary() == {
+    "food" : 11000,
+    "Travel" : 5000
+}
+print("Slide 2 All Tests Passed")
 
 
 
