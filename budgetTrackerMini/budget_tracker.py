@@ -76,6 +76,55 @@ assert tracker.category_summary() == {
 }
 print("Slide 2 All Tests Passed")
 
+#safe input helper // crash မဖြစ်အောင် 
+def read_amount(prompt = "Amount (MMK) is: "):
+    while True:
+        raw = input(prompt).strip().replace(",", "")
+        try:
+            amount = int(raw)
+            if amount <= 0:
+                print("! Amount must be greater than zero MMK.")
+                continue
+            return amount
+        except ValueError:
+            print(" ! Number only | example : 3500.")
+
+def run_cli():
+    tracker = BudgetTracker()
+    while True:
+        print("\n1. ADD | 2. View | 3. Filter | 4. Summary | 5. Exit")
+        choice = input("Choose (1-5) :").strip()
+
+        if choice == "1":
+            amt = read_amount()
+            cata = read_non_empty("Category: ")
+            note = input("Note (optional) :").strip()
+            exp = tracker.add_expense(amt,cata,note)
+            print(f" + saved : {exp.format_row()}")
+        elif choice == "2":
+            print_expenses(tracker.list_expenses())
+        elif choice == "3":
+            cata = read_non_empty("Filter category: ")
+            print_expenses(tracker.filter_by_category(cata))
+        elif choice == "4":
+            summary = tracker.category_summary()
+            if not summary:
+                print("No Expenses recorded Yet")
+            else:
+                print("---Category Summary---")
+                for cata, total in summary.items():
+                    print(f"{cata:<10} : {total:>9}, MMK")
+                print(f" Total  :{tracker.total_spent():>9,} MMK")
+        elif choice == "5":
+            break
+        else:
+            print(" ! Invalid choice . Please entry Number 1 to 5")
+
+run_cli()
+
+
+
+
 
 
 
