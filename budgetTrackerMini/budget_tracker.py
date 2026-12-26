@@ -89,6 +89,20 @@ def read_amount(prompt = "Amount (MMK) is: "):
         except ValueError:
             print(" ! Number only | example : 3500.")
 
+def read_non_empty(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+        print(" ! Cannot be empty.")
+
+def print_expenses(expenses):
+    if not expenses:
+        print(" No expenses found.")
+        return
+    for exp in expenses:
+        print(f" {exp.format_row()}")
+
 def run_cli():
     tracker = BudgetTracker()
     while True:
@@ -113,14 +127,14 @@ def run_cli():
             else:
                 print("---Category Summary---")
                 for cata, total in summary.items():
-                    print(f"{cata:<10} : {total:>9}, MMK")
-                print(f" Total  :{tracker.total_spent():>9,} MMK")
+                    print(f"{cata:<10}\t : {total:>9}, MMK")
+                print(f"Total\t\t :{tracker.total_spent():>9,} MMK")
         elif choice == "5":
             break
         else:
             print(" ! Invalid choice . Please entry Number 1 to 5")
 
-run_cli()
+print(run_cli())
 
 
 
