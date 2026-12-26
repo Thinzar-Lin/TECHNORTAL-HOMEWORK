@@ -1,4 +1,7 @@
 from datetime import date
+#data ကျန်အောင် json save & load
+import json
+from pathlib import Path
 
 class Expense:
     def __init__(self,amount,category,note="",spent_date=None):
@@ -16,6 +19,24 @@ class Expense:
 
     def format_row(self):
         return f"[{self.date}] {self.category:<10} | {self.amount:>9,} MMK | {self.note}"
+
+    #inside expenses // json data save & load
+    def to_dict(self):
+        return  {
+            "amount": self.amount,
+            "category":self.category,
+            "note": self.note,
+            "date":self.date
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            amount=data["amount"],
+            category=data["category"],
+            note=data.get("note", ""),
+            spent_date=data.get("date"),
+        )
 
 # if __name__ == "__main__":
 #     dayone_expense = Expense(3500,"  Food  ","Ice Coffee")
@@ -60,6 +81,19 @@ class BudgetTracker:
             summary[exp.category] = summary.get(exp.category, 0 ) + exp.amount
         return summary
 
+    #json data save & load / exit လိုက်လည်း old data ကျန်မယ်
+    def save_to_file(self,filepath="expenses.json"):
+        data = [exp.to_dict() for exp in self.expenses]
+        Path(filepath).write_text(json.dumps(data, indent=2), encoding = "utf-8")
+
+    def load_from_file(self, filepath="expenses.json"):
+        path = Path(filepath)
+        if not path.exists():
+            return 0
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        self.expenses = [Expense.from_dict(item) for item in raw]
+        return len(self.expenses)
+
 tracker = BudgetTracker()
 assert tracker.total_spent() == 0
 
@@ -103,8 +137,12 @@ def print_expenses(expenses):
     for exp in expenses:
         print(f" {exp.format_row()}")
 
-def run_cli():
+def run_cli(filepath="expenses.json"): #json data save & load
     tracker = BudgetTracker()
+    loaded = tracker.load_from_file(filepath) #json old data backup
+    if loaded:
+        print(f"loaded {loaded} expenses form {filepath}")
+
     while True:
         print("\n1. ADD | 2. View | 3. Filter | 4. Summary | 5. Exit")
         choice = input("Choose (1-5) :").strip()
@@ -114,6 +152,7 @@ def run_cli():
             cata = read_non_empty("Category: ")
             note = input("Note (optional) :").strip()
             exp = tracker.add_expense(amt,cata,note)
+            tracker.save_to_file(filepath) #data ထည့်ပြီးရင် သိမ်းထားရန် json data save & load
             print(f" + saved : {exp.format_row()}")
         elif choice == "2":
             print_expenses(tracker.list_expenses())
@@ -130,11 +169,19 @@ def run_cli():
                     print(f"{cata:<10}\t : {total:>9}, MMK")
                 print(f"Total\t\t :{tracker.total_spent():>9,} MMK")
         elif choice == "5":
+            tracker.save_to_file(filepath) # exit လိုက်လည်း old data သိမ်းရန် json data save & load
             break
         else:
             print(" ! Invalid choice . Please entry Number 1 to 5")
 
-print(run_cli())
+run_cli()
+
+
+
+
+
+
+    
 
 
 

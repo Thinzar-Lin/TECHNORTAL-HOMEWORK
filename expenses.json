@@ -1,0 +1,14 @@
+[
+  {
+    "amount": 1000,
+    "category": "Bill",
+    "note": "phone bill",
+    "date": "2026-12-26"
+  },
+  {
+    "amount": 10000,
+    "category": "Food",
+    "note": "coffee",
+    "date": "2026-12-26"
+  }
+]
